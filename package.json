@@ -1,0 +1,116 @@
+{
+    "name": "fake-typing",
+    "displayName": "Fake Typing",
+    "description": "A plugin for fake typing to fake productivity",
+    "version": "0.0.1",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [],
+    "main": "./out/extension.js",
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "fake-typing-explorer",
+                    "title": "Fake Typing",
+                    "icon": "$(keyboard)"
+                }
+            ]
+        },
+        "views": {
+            "fake-typing-explorer": [
+                {
+                    "id": "fake-typing-list",
+                    "name": "我的模拟文本"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "fake-typing.addEntry",
+                "title": "手动添加文本",
+                "icon": "$(add)"
+            },
+            {
+                "command": "fake-typing.uploadTxt",
+                "title": "从 TXT 文件导入",
+                "icon": "$(file-add)"
+            },
+            {
+                "command": "fake-typing.setStep",
+                "title": "设置打字速度 (步长)",
+                "icon": "$(settings-gear)"
+            },
+            {
+                "command": "fake-typing.deleteEntry",
+                "title": "删除文本",
+                "icon": "$(trash)"
+            },
+            {
+                "command": "fake-typing.refreshEntry",
+                "title": "刷新列表",
+                "icon": "$(refresh)"
+            },
+            {
+                "command": "fake-typing.start",
+                "title": "摸鱼模式：开启模拟输入"
+            },
+            {
+                "command": "fake-typing.stop",
+                "title": "摸鱼模式：紧急停止"
+            }
+        ],
+        "menus": {
+            "view/title": [
+                {
+                    "command": "fake-typing.addEntry",
+                    "when": "view == fake-typing-list",
+                    "group": "navigation@1"
+                },
+                {
+                    "command": "fake-typing.uploadTxt",
+                    "when": "view == fake-typing-list",
+                    "group": "navigation@2"
+                },
+                {
+                    "command": "fake-typing.setStep",
+                    "when": "view == fake-typing-list",
+                    "group": "navigation@3"
+                },
+                {
+                    "command": "fake-typing.refreshEntry",
+                    "when": "view == fake-typing-list",
+                    "group": "navigation@4"
+                }
+            ],
+            "view/item/context": [
+                {
+                    "command": "fake-typing.deleteEntry",
+                    "when": "view == fake-typing-list",
+                    "group": "inline"
+                }
+            ]
+        },
+        "keybindings": [
+            {
+                "command": "fake-typing.stop",
+                "key": "escape",
+                "when": "fakeTypingActive"
+            }
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "tsc -p ./",
+        "watch": "tsc -watch -p ./"
+    },
+    "devDependencies": {
+        "@types/node": "^20.x",
+        "@types/vscode": "^1.90.0",
+        "typescript": "^5.4.5"
+    }
+}
